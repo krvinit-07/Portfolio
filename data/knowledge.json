@@ -127,8 +127,8 @@
       "title": "Technical Skills & Tools",
       "category": "skills",
       "url": "https://kr-vinit.vercel.app/#skills",
-      "tags": ["skills", "languages", "verilog", "vhdl", "python", "c++", "matlab", "flutter", "nodejs", "eda", "tools", "ai", "git"],
-      "text": "[Skills: Vinit Kumar] Languages: C/C++, Python, MATLAB, HTML, CSS (plus TypeScript/JavaScript and Dart in recent full-stack/mobile GitHub repos). Hardware Description: Verilog, VHDL. Libraries & Frameworks: NumPy, Pandas, SciPy, Matplotlib, SimPy, PyYAML, Gymnasium, OpenCV, MediaPipe, Flutter, Node.js (plus PyTorch, FastAPI, Next.js, React, SQLAlchemy in recent GitHub projects). Electronics & EDA Tools: Multisim, LTSpice, Arduino IDE, ESP32, QGIS, Google Earth Engine, HFSS, CST, Icarus Verilog, GTKWave, Yosys, KLayout, OpenROAD, Magic VLSI. Backend & Data: SQLite, PostgreSQL, REST APIs, Git/GitHub. AI Tools: Agentic AI, LLMs, GitHub Copilot, Claude Code, OpenAI Codex, Gemini."
+      "tags": ["skills", "languages", "verilog", "vhdl", "python", "c++", "typescript", "dart", "sql", "pytorch", "fastapi", "nextjs", "flutter", "rag", "bm25", "eda", "tools", "ai", "vercel", "git"],
+      "text": "[Skills: Vinit Kumar] Languages: C/C++, Python, TypeScript, JavaScript, Dart, SQL, MATLAB, HTML, CSS. Hardware Description: Verilog, VHDL. AI, Vision & Simulation: PyTorch, Faster R-CNN, Grad-CAM, OpenCV, MediaPipe, pydicom, pypdf, NumPy, Pandas, SciPy, Matplotlib, SimPy, PyYAML, Gymnasium, RAG (Hybrid Search), Embeddings, BM25, Agentic AI, LLMs. Full-Stack, Data & Cloud: Next.js, React, Flutter, FastAPI, Node.js, SQLAlchemy, REST APIs, WebSockets, PostgreSQL, MongoDB, SQLite, Upstash Redis, JWT, RBAC, CSP & CORS, Vercel, pytest. EDA, Embedded & Tools: Multisim, LTSpice, Arduino IDE, ESP32, QGIS, Google Earth Engine, HFSS, CST, Icarus Verilog, GTKWave, Yosys, KLayout, OpenROAD, Magic VLSI, Jupyter, Git/GitHub, GitHub Copilot, Claude Code, OpenAI Codex, Gemini."
     },
     {
       "id": "portfolio-chatbot-rag",
