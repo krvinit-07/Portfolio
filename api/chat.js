@@ -34,6 +34,7 @@ const IP_HASH_SALT = crypto.randomBytes(16).toString("hex");
 
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://portfolio-ho3l.vercel.app",
+  "https://kr-vinit.vercel.app",
   "https://krvinit-07.github.io"
 ];
 
@@ -45,9 +46,15 @@ function getAllowedOrigins() {
   return new Set([...DEFAULT_ALLOWED_ORIGINS, ...fromEnv]);
 }
 
-function isOriginAllowed(origin) {
+function isOriginAllowed(origin, req) {
   if (!origin) return true;
   if (getAllowedOrigins().has(origin)) return true;
+
+  // Allow exact same-origin requests on any domain assigned to this Vercel deployment.
+  const host = String(req?.headers?.host || "").toLowerCase();
+  if (host && (origin.toLowerCase() === `https://${host}` || origin.toLowerCase() === `http://${host}`)) {
+    return true;
+  }
 
   const isProd =
     process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
@@ -336,13 +343,13 @@ async function callGeminiChat(payload, apiKey, allowedUrls) {
 }
 
 // ---------- CORS & security headers ----------
-function applySecurityHeaders(res, origin) {
+function applySecurityHeaders(res, origin, req) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
-  if (origin && isOriginAllowed(origin)) {
+  if (origin && isOriginAllowed(origin, req)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
   }
@@ -354,9 +361,9 @@ function applySecurityHeaders(res, origin) {
 // ---------- handler ----------
 export default async function handler(req, res) {
   const origin = req.headers.origin;
-  applySecurityHeaders(res, origin);
+  applySecurityHeaders(res, origin, req);
 
-  if (origin && !isOriginAllowed(origin)) {
+  if (origin && !isOriginAllowed(origin, req)) {
     return res.status(403).json({ error: "Origin not allowed." });
   }
 
