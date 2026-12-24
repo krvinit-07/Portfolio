@@ -417,3 +417,60 @@ test("api/chat end-to-end mocked Gemini verifies header auth, link sanitization,
     else process.env.GEMINI_API_KEY = prevKey;
   }
 });
+
+test("api/chat supports Vercel Marketplace KV_REST_API_* env vars for Upstash rate limiting", async () => {
+  const prevUrl = process.env.KV_REST_API_URL;
+  const prevToken = process.env.KV_REST_API_TOKEN;
+  const prevUpstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const prevUpstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const prevFetch = globalThis.fetch;
+
+  delete process.env.UPSTASH_REDIS_REST_URL;
+  delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  process.env.KV_REST_API_URL = "https://example-kv.upstash.io";
+  process.env.KV_REST_API_TOKEN = "test-kv-token";
+
+  let capturedUrl = "";
+  let capturedAuth = "";
+  let capturedBody = null;
+  globalThis.fetch = async (url, init) => {
+    capturedUrl = String(url);
+    capturedAuth = init?.headers?.Authorization || "";
+    capturedBody = JSON.parse(init?.body || "[]");
+    return {
+      ok: true,
+      async json() {
+        // Simulate minCount = 11 (> RATE_LIMIT_SHORT = 10)
+        return [{ result: 11 }, { result: 1 }, { result: 11 }, { result: 1 }, { result: 11 }, { result: 1 }];
+      }
+    };
+  };
+
+  try {
+    const res = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-real-ip": "203.0.113.42" },
+        body: { message: "Tell me about UltrasoundAI" }
+      },
+      res
+    );
+    assert.equal(capturedUrl, "https://example-kv.upstash.io/pipeline");
+    assert.equal(capturedAuth, "Bearer test-kv-token");
+    assert.equal(res.statusCode, 429);
+    assert.equal(res.headers["retry-after"], "60");
+    // Ensure raw IP is NOT embedded in Redis keys.
+    assert.ok(!JSON.stringify(capturedBody).includes("203.0.113.42"));
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevUrl === undefined) delete process.env.KV_REST_API_URL;
+    else process.env.KV_REST_API_URL = prevUrl;
+    if (prevToken === undefined) delete process.env.KV_REST_API_TOKEN;
+    else process.env.KV_REST_API_TOKEN = prevToken;
+    if (prevUpstashUrl === undefined) delete process.env.UPSTASH_REDIS_REST_URL;
+    else process.env.UPSTASH_REDIS_REST_URL = prevUpstashUrl;
+    if (prevUpstashToken === undefined) delete process.env.UPSTASH_REDIS_REST_TOKEN;
+    else process.env.UPSTASH_REDIS_REST_TOKEN = prevUpstashToken;
+  }
+});

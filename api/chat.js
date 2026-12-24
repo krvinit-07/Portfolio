@@ -93,6 +93,13 @@ function loadKnowledgeBase() {
 const rateBuckets = new Map();
 let globalTimestamps = [];
 
+function getRedisConfig() {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!url || !token) return null;
+  return { url, token };
+}
+
 function getHashedClientKey(req) {
   // Prefer platform-set headers before generic x-forwarded-for.
   const candidate =
@@ -106,13 +113,17 @@ function getHashedClientKey(req) {
     ? String(candidate[0])
     : String(candidate).split(",")[0].trim();
 
-  return crypto.createHash("sha256").update(`${IP_HASH_SALT}:${rawIp}`).digest("hex").slice(0, 24);
+  // Use the Redis token as a consistent cross-instance HMAC secret when Upstash is enabled
+  // so the same IP maps to the same rate-limit key across serverless containers.
+  const redisCfg = getRedisConfig();
+  const salt = redisCfg ? redisCfg.token : IP_HASH_SALT;
+  return crypto.createHmac("sha256", salt).update(rawIp).digest("hex").slice(0, 24);
 }
 
 async function checkUpstashRateLimit(clientKey) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
+  const redisCfg = getRedisConfig();
+  if (!redisCfg) return null;
+  const { url, token } = redisCfg;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 2500);
