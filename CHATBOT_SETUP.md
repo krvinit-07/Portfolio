@@ -46,4 +46,4 @@ npm.cmd run eval   # 18-query Recall@1/Recall@3/MRR + 5 injection probes (+ live
 - **Rate limiting + cost cap:** Optional Upstash Redis global limiter; bounded in-memory fallback (`10/min`, `60/hr` per salted SHA-256 hashed IP) + `250/hr` global circuit breaker + 10-minute duplicate single-turn cache + `maxOutputTokens: 450`.
 - **Prompt injection & output safety:** XML delimiter escaping, deterministic pre-LLM injection blocker, Gemini safety thresholds, secret-pattern scrubber (Google/GitHub/OpenAI/Bearer/JWT), and verified URL allowlist stripping any hallucinated/phishing link.
 - **XSS-safe UI:** Zero `innerHTML` on user/model output; strict URL protocol check (`https:`, `http:`, `mailto:`); `rel="noopener noreferrer"` on all external links.
-- **Contact form hardening:** Added invisible `_honey` honeypot field on FormSubmit. *(Optional: also flip `_captcha` from `"false"` to `"true"` in `index.html` for extra spam protection.)*
+- **Contact form hardening:** Enabled FormSubmit `_captcha="true"` plus invisible `_honey` honeypot field to block spam bots.

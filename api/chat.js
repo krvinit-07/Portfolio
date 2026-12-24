@@ -114,6 +114,8 @@ async function checkUpstashRateLimit(clientKey) {
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) return null;
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2500);
   try {
     const minKey = `rl:m:${clientKey}`;
     const hrKey = `rl:h:${clientKey}`;
@@ -132,7 +134,8 @@ async function checkUpstashRateLimit(clientKey) {
         ["EXPIRE", hrKey, 3600, "NX"],
         ["INCR", globalKey],
         ["EXPIRE", globalKey, 3600, "NX"]
-      ])
+      ]),
+      signal: controller.signal
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -146,6 +149,8 @@ async function checkUpstashRateLimit(clientKey) {
     return { allowed: true, retryAfter: 0 };
   } catch {
     return null; // Fall back to local limiter if Redis is temporarily unreachable.
+  } finally {
+    clearTimeout(timer);
   }
 }
 

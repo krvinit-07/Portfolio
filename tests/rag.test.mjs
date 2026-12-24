@@ -41,6 +41,7 @@ test("index.html has zero inline script tags and enforces strict CSP", () => {
   assert.ok(html.includes('script src="app.js"'), "External app.js script tag missing");
   assert.ok(html.includes("script-src 'self'"), "Strict CSP script-src 'self' missing in meta tag");
   assert.ok(html.includes('name="_honey"'), "FormSubmit honeypot missing");
+  assert.ok(html.includes('name="_captcha" value="true"'), "FormSubmit captcha should be enabled");
   assert.ok(!/target="_blank"\s+rel="noopener"(?!\s+noreferrer)/i.test(html), "target=_blank missing noreferrer");
 });
 
