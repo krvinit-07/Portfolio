@@ -864,6 +864,101 @@
       <span class="section-label">Projects</span>
       <div class="project">
         <div class="project-head">
+          <h3>UltrasoundAI — Clinical Ultrasound Classification, Localization &amp; DICOM Studio</h3>
+          <span class="meta">Individual project, December 2026</span>
+        </div>
+        <ul>
+          <li>Built an end-to-end PyTorch medical imaging pipeline featuring <code>pydicom</code> preprocessing (rescale slope/intercept, <code>MONOCHROME1</code> inversion, percentile windowing, mm pixel-spacing measurements, and SHA-256 patient anonymization).</li>
+          <li>Benchmarked pretrained ResNet-18, MobileNetV3-Small, and a custom UltrasoundCNN on MedMNIST BreastMNIST (224&times;224, Colab T4 GPU, Youden-calibrated thresholds); ResNet-18 reached ROC-AUC <strong>0.9288</strong> (95% CI 0.8820–0.9686) and PR-AUC 0.9722.</li>
+          <li>Integrated Faster R-CNN anatomical localization (IoU &amp; AP@0.5), real-time Grad-CAM saliency heatmaps, 2&times;2 multi-panel printout auto-splitting, and an interactive FastAPI clinical web studio.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">pydicom</span>
+          <span class="chip">Faster R-CNN</span><span class="chip">Grad-CAM</span><span class="chip">FastAPI</span><span class="chip">Jupyter</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/krvinit-07/UltrasoundAI" target="_blank" rel="noopener noreferrer">View repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>JobMatch — Job Application Tracker &amp; Resume Skill-Gap Matcher</h3>
+          <span class="meta">Individual project, December 2026</span>
+        </div>
+        <ul>
+          <li>Built a full-stack application tracker and skill-gap analyzer with Next.js + TypeScript, FastAPI, PostgreSQL (with SQLite local fallback), and optional MongoDB archiving for raw job postings.</li>
+          <li>Added PDF, TXT, and Markdown resume uploads via <code>pypdf</code> with automatic technical skill extraction and asynchronous FastAPI <code>BackgroundTasks</code> to compute match scores and missing skill tags.</li>
+          <li>Implemented JWT authentication and funnel analytics across <code>saved</code>, <code>applied</code>, <code>interview</code>, <code>offer</code>, and <code>rejected</code> stages plus aggregated top missing skills.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span>
+          <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">SQLAlchemy</span><span class="chip">JWT</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/krvinit-07/JobMatch" target="_blank" rel="noopener noreferrer">View repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>PrepFlow — Spaced-Repetition &amp; Technical Interview Platform</h3>
+          <span class="meta">Individual project, December 2026</span>
+        </div>
+        <ul>
+          <li>Built a unified web and mobile study platform combining Next.js 15 + React 19 + TypeScript, Flutter (Material 3), and a FastAPI + SQLAlchemy 2.0 + PostgreSQL backend (SQLite local fallback).</li>
+          <li>Implemented the SM-2 spaced-repetition scheduler updating repetitions, interval days, easiness factor, and next review timestamp across quality ratings 0–5.</li>
+          <li>Added JWT authentication, deck/card management, streak and retention analytics (due queue, accuracy percentage, total cards), and automated <code>pytest</code> checks.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Next.js 15</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
+          <span class="chip">Flutter</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SM-2</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/krvinit-07/PrepFlow" target="_blank" rel="noopener noreferrer">View repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>SplitSync — Offline-Ready Group Expense Splitting Platform</h3>
+          <span class="meta">Individual project, December 2026</span>
+        </div>
+        <ul>
+          <li>Built an offline-ready group expense splitting platform for Web (Next.js 15 + TypeScript) and Mobile (Flutter Material 3) backed by FastAPI + SQLAlchemy 2.0 + PostgreSQL.</li>
+          <li>Implemented a greedy two-heap min-cash-flow debt simplification algorithm reducing group debt graphs to at most <em>N</em>&minus;1 transfers, using exact integer-cent/paise arithmetic for equal, exact, and percentage splits.</li>
+          <li>Added offline batch expense sync (<code>/sync</code>), optimistic versioned <code>PATCH</code> edits, JWT authentication, category spend breakdowns, CSV ledger export, and <code>pytest</code> tests.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Next.js 15</span><span class="chip">TypeScript</span><span class="chip">Flutter</span>
+          <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy</span><span class="chip">JWT</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/krvinit-07/SplitSync" target="_blank" rel="noopener noreferrer">View repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>QueuePulse — Live Appointment &amp; Queue Management Platform</h3>
+          <span class="meta">Individual project, December 2026</span>
+        </div>
+        <ul>
+          <li>Built a real-time queue and appointment platform pairing a Next.js 15 + TypeScript staff/admin dashboard and Flutter (Material 3) visitor app with a FastAPI + PostgreSQL backend.</li>
+          <li>Engineered atomic slot reservation and sequential token issuance to prevent double-booking and concurrency races, plus live queue broadcasts via WebSockets (<code>WS /ws/centers/{center_id}</code>).</li>
+          <li>Implemented JWT Role-Based Access Control (<code>user</code>, <code>staff</code>, <code>admin</code>) and verified workflows with 6/6 passing <code>pytest</code> integration tests.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Next.js 15</span><span class="chip">TypeScript</span><span class="chip">Flutter</span>
+          <span class="chip">FastAPI</span><span class="chip">WebSockets</span><span class="chip">PostgreSQL</span><span class="chip">RBAC</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/krvinit-07/QueuePulse" target="_blank" rel="noopener noreferrer">View repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
           <h3>UAV Charging Scheduler for Calamity-Sensing Wireless Sensor Networks</h3>
           <span class="meta">Group project, November 2026</span>
         </div>
@@ -965,7 +1060,8 @@
         <div class="skill-group">
           <h3>Languages</h3>
           <div class="chips">
-            <span class="chip">C/C++</span><span class="chip">Python</span><span class="chip">MATLAB</span>
+            <span class="chip">C/C++</span><span class="chip">Python</span><span class="chip">TypeScript</span>
+            <span class="chip">JavaScript</span><span class="chip">Dart</span><span class="chip">MATLAB</span>
             <span class="chip">HTML</span><span class="chip">CSS</span>
           </div>
         </div>
@@ -978,9 +1074,11 @@
         <div class="skill-group">
           <h3>Libraries &amp; Frameworks</h3>
           <div class="chips">
-            <span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">SciPy</span>
-            <span class="chip">Matplotlib</span><span class="chip">SimPy</span><span class="chip">PyYAML</span>
-            <span class="chip">Gymnasium</span><span class="chip">OpenCV</span><span class="chip">MediaPipe</span>
+            <span class="chip">PyTorch</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
+            <span class="chip">SciPy</span><span class="chip">Matplotlib</span><span class="chip">SimPy</span>
+            <span class="chip">PyYAML</span><span class="chip">Gymnasium</span><span class="chip">OpenCV</span>
+            <span class="chip">MediaPipe</span><span class="chip">pydicom</span><span class="chip">FastAPI</span>
+            <span class="chip">SQLAlchemy</span><span class="chip">Next.js</span><span class="chip">React</span>
             <span class="chip">Flutter</span><span class="chip">Node.js</span>
           </div>
         </div>
@@ -991,8 +1089,9 @@
             <span class="chip">ESP32</span><span class="chip">QGIS</span><span class="chip">Google Earth Engine</span>
             <span class="chip">HFSS</span><span class="chip">CST</span><span class="chip">Icarus Verilog</span>
             <span class="chip">GTKWave</span><span class="chip">Yosys</span><span class="chip">KLayout</span>
-            <span class="chip">OpenROAD</span><span class="chip">Magic VLSI</span><span class="chip">SQLite</span>
-            <span class="chip">REST APIs</span><span class="chip">Agentic AI</span><span class="chip">LLMs</span>
+            <span class="chip">OpenROAD</span><span class="chip">Magic VLSI</span><span class="chip">PostgreSQL</span>
+            <span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">WebSockets</span>
+            <span class="chip">REST APIs</span><span class="chip">JWT</span><span class="chip">pytest</span><span class="chip">Agentic AI</span><span class="chip">LLMs</span>
             <span class="chip">GitHub Copilot</span><span class="chip">Claude Code</span><span class="chip">OpenAI Codex</span>
             <span class="chip">Gemini</span><span class="chip">Git/GitHub</span>
           </div>
