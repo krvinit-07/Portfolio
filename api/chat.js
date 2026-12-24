@@ -33,7 +33,6 @@ const CACHE_MAX_ENTRIES = 100;
 const IP_HASH_SALT = crypto.randomBytes(16).toString("hex");
 
 const DEFAULT_ALLOWED_ORIGINS = [
-  "https://portfolio-ho3l.vercel.app",
   "https://kr-vinit.vercel.app",
   "https://krvinit-07.github.io"
 ];

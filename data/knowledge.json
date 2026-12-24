@@ -6,7 +6,7 @@
       "id": "profile-overview",
       "title": "About Vinit Kumar",
       "category": "profile",
-      "url": "https://portfolio-ho3l.vercel.app/#about",
+      "url": "https://kr-vinit.vercel.app/#about",
       "tags": ["about", "bio", "vinit", "contact", "internship", "email", "github", "linkedin"],
       "text": "[Profile: Vinit Kumar] Vinit Kumar is an Electronics & Communication Engineering (ECE) undergraduate at the Faculty of Technology, University of Delhi (2024–2028). He builds at the intersection of hardware and software — from gate-level Verilog chip synthesis and embedded systems to real-time computer vision, medical imaging, geospatial analysis, and full-stack web/mobile apps. He is exploring core electronics specializations including VLSI, embedded systems, and RF design. He is open to internship opportunities, collaborations, and technical conversations. Contact: email krvinit000@gmail.com, GitHub https://github.com/krvinit-07, LinkedIn https://www.linkedin.com/in/kumar-vinit-fot-du. Phone details are listed directly in the Contact section of his portfolio website."
     },
@@ -14,7 +14,7 @@
       "id": "education-du",
       "title": "Education & Coursework",
       "category": "education",
-      "url": "https://portfolio-ho3l.vercel.app/#education",
+      "url": "https://kr-vinit.vercel.app/#education",
       "tags": ["education", "university of delhi", "du", "btech", "ece", "gpa", "coursework", "2024", "2028"],
       "text": "[Education: University of Delhi] B.Tech in Electronics & Communication Engineering at Faculty of Technology, University of Delhi (2024–2028), GPA 7.36 / 10. Computer Science coursework: Introduction to Computing, Algorithmic Toolbox, Data Structures & Algorithms, Probability & Statistics in Computer Science, Fundamentals of Data Analytics, Neural Networks. Mathematics: Linear Algebra, Basic Calculus, Real & Complex Analysis. Electronics: Digital Electronics, Network Analysis & Systems, Electronic Devices & Circuits, Signals & Systems, Linear Integrated Circuits, Electromagnetic Theory, Control Systems Engineering, Digital Signal Processing, Analog Communication System, Digital Image Processing. Workshops: Geospace, Remote Sensing & GIS; VLSI Design from RTL to GDS with Industry Tools."
     },
@@ -62,7 +62,7 @@
       "id": "project-floor-tile",
       "title": "Smart Energy-Harvesting Floor Tile",
       "category": "project",
-      "url": "https://portfolio-ho3l.vercel.app/#projects",
+      "url": "https://kr-vinit.vercel.app/#projects",
       "tags": ["esp32", "piezoelectric", "energy harvesting", "tp4056", "ina219", "iot", "hardware", "li-ion", "floor tile", "embedded"],
       "text": "[Project: Smart Energy-Harvesting Floor Tile System | Group Project, October 2025] Built a smart floor tile hardware prototype using piezoelectric sensors and an ESP32 microcontroller to harvest and store kinetic energy from footsteps for IoT monitoring. Integrated a TP4056 charging circuit, Li-ion battery, and INA219 power sensor to manage and measure harvested energy. Added wireless data transmission and Python-based machine learning to classify footstep patterns and monitor energy generation in real time."
     },
@@ -126,7 +126,7 @@
       "id": "skills-all",
       "title": "Technical Skills & Tools",
       "category": "skills",
-      "url": "https://portfolio-ho3l.vercel.app/#skills",
+      "url": "https://kr-vinit.vercel.app/#skills",
       "tags": ["skills", "languages", "verilog", "vhdl", "python", "c++", "matlab", "flutter", "nodejs", "eda", "tools", "ai", "git"],
       "text": "[Skills: Vinit Kumar] Languages: C/C++, Python, MATLAB, HTML, CSS (plus TypeScript/JavaScript and Dart in recent full-stack/mobile GitHub repos). Hardware Description: Verilog, VHDL. Libraries & Frameworks: NumPy, Pandas, SciPy, Matplotlib, SimPy, PyYAML, Gymnasium, OpenCV, MediaPipe, Flutter, Node.js (plus PyTorch, FastAPI, Next.js, React, SQLAlchemy in recent GitHub projects). Electronics & EDA Tools: Multisim, LTSpice, Arduino IDE, ESP32, QGIS, Google Earth Engine, HFSS, CST, Icarus Verilog, GTKWave, Yosys, KLayout, OpenROAD, Magic VLSI. Backend & Data: SQLite, PostgreSQL, REST APIs, Git/GitHub. AI Tools: Agentic AI, LLMs, GitHub Copilot, Claude Code, OpenAI Codex, Gemini."
     },

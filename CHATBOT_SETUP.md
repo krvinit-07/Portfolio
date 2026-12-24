@@ -4,8 +4,8 @@ This portfolio uses a **zero-dependency Hybrid RAG chatbot** hosted via a Vercel
 
 ## 1. Architecture
 - `index.html` + `app.js` — Portfolio UI + externalized, XSS-safe floating chat drawer (`Ask about Vinit`) with strict `Content-Security-Policy: script-src 'self'` (no `'unsafe-inline'`).
-  - Uses `/api/chat` on Vercel (`portfolio-ho3l.vercel.app`) and localhost.
-  - Uses `https://portfolio-ho3l.vercel.app/api/chat` when viewed on GitHub Pages (`krvinit-07.github.io`), protected by a strict CORS allowlist.
+  - Uses `/api/chat` on Vercel (`kr-vinit.vercel.app`) and localhost.
+  - Uses `https://kr-vinit.vercel.app/api/chat` when viewed on GitHub Pages (`krvinit-07.github.io`), protected by a strict CORS allowlist.
 - `data/knowledge.json` — Public, context-prefixed portfolio & GitHub project chunks.
 - `data/embeddings.json` — Optional precomputed normalized `gemini-embedding-001` vectors (`768` dims).
 - `lib/rag.js` — Hybrid retrieval (BM25 + synonym expansion + cosine similarity via RRF), XML delimiter escaping, prompt-injection detector, verified URL allowlist sanitizer, and secret scrubber.
@@ -19,7 +19,7 @@ This portfolio uses a **zero-dependency Hybrid RAG chatbot** hosted via a Vercel
 3. In **Vercel → Project Settings → Environment Variables**, add:
    - `GEMINI_API_KEY` = your real key *(keep secret, NEVER commit to Git)*
    - *(Optional)* `GEMINI_MODEL` = `gemini-flash-latest`
-   - *(Optional)* `ALLOWED_ORIGINS` = `https://portfolio-ho3l.vercel.app,https://krvinit-07.github.io`
+   - *(Optional)* `ALLOWED_ORIGINS` = `https://kr-vinit.vercel.app,https://krvinit-07.github.io`
    - *(Recommended for global rate limiting across cold starts)* `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`
 4. Redeploy on Vercel.
 

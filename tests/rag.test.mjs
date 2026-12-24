@@ -245,7 +245,7 @@ test("api/chat enforces method, CORS, content-type, body size, injection guard, 
     {
       method: "POST",
       headers: {
-        origin: "https://portfolio-ho3l.vercel.app",
+        origin: "https://kr-vinit.vercel.app",
         "content-type": "text/plain",
         "x-real-ip": "10.0.0.1"
       }
@@ -253,7 +253,7 @@ test("api/chat enforces method, CORS, content-type, body size, injection guard, 
     res
   );
   assert.equal(res.statusCode, 415);
-  assert.equal(res.headers["access-control-allow-origin"], "https://portfolio-ho3l.vercel.app");
+  assert.equal(res.headers["access-control-allow-origin"], "https://kr-vinit.vercel.app");
 
   res = createMockRes();
   await handler(

@@ -48,7 +48,7 @@
 (function initPortfolioChat() {
   const CHAT_API_URL =
     location.hostname === 'krvinit-07.github.io'
-      ? 'https://portfolio-ho3l.vercel.app/api/chat'
+      ? 'https://kr-vinit.vercel.app/api/chat'
       : '/api/chat';
   const MAX_CHARS = 500;
   const MAX_HISTORY = 6;
