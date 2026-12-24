@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "owner": "Vinit Kumar",
+  "chunks": [
+    {
+      "id": "profile-overview",
+      "title": "About Vinit Kumar",
+      "category": "profile",
+      "url": "https://portfolio-ho3l.vercel.app/#about",
+      "tags": ["about", "bio", "vinit", "contact", "internship", "email", "github", "linkedin"],
+      "text": "[Profile: Vinit Kumar] Vinit Kumar is an Electronics & Communication Engineering (ECE) undergraduate at the Faculty of Technology, University of Delhi (2024–2028). He builds at the intersection of hardware and software — from gate-level Verilog chip synthesis and embedded systems to real-time computer vision, medical imaging, geospatial analysis, and full-stack web/mobile apps. He is exploring core electronics specializations including VLSI, embedded systems, and RF design. He is open to internship opportunities, collaborations, and technical conversations. Contact: email krvinit000@gmail.com, GitHub https://github.com/krvinit-07, LinkedIn https://www.linkedin.com/in/kumar-vinit-fot-du. Phone details are listed directly in the Contact section of his portfolio website."
+    },
+    {
+      "id": "education-du",
+      "title": "Education & Coursework",
+      "category": "education",
+      "url": "https://portfolio-ho3l.vercel.app/#education",
+      "tags": ["education", "university of delhi", "du", "btech", "ece", "gpa", "coursework", "2024", "2028"],
+      "text": "[Education: University of Delhi] B.Tech in Electronics & Communication Engineering at Faculty of Technology, University of Delhi (2024–2028), GPA 7.36 / 10. Computer Science coursework: Introduction to Computing, Algorithmic Toolbox, Data Structures & Algorithms, Probability & Statistics in Computer Science, Fundamentals of Data Analytics, Neural Networks. Mathematics: Linear Algebra, Basic Calculus, Real & Complex Analysis. Electronics: Digital Electronics, Network Analysis & Systems, Electronic Devices & Circuits, Signals & Systems, Linear Integrated Circuits, Electromagnetic Theory, Control Systems Engineering, Digital Signal Processing, Analog Communication System, Digital Image Processing. Workshops: Geospace, Remote Sensing & GIS; VLSI Design from RTL to GDS with Industry Tools."
+    },
+    {
+      "id": "experience-isa",
+      "title": "India Space Academy Internship",
+      "category": "experience",
+      "url": "https://drive.google.com/drive/folders/13gY3TLlvffYiSzYDTn7PhtQKZD1f7qjG?usp=sharing",
+      "tags": ["experience", "internship", "india space academy", "gis", "remote sensing", "ndvi", "sentinel-2", "shimla", "qgis", "earth engine", "random forest"],
+      "text": "[Experience: Remote Sensing & GIS Project Intern — India Space Academy (January–February 2026)] Engineered an AI-driven vegetation health and density mapping solution using NDVI analysis on high-resolution Sentinel-2 satellite imagery for vegetation assessment in the Shimla region. Applied Random Forest classification in Google Earth Engine and QGIS to classify vegetation vs. non-vegetation areas. Conducted satellite imagery preprocessing, produced NDVI layers, and performed spatial analyses to support environmental monitoring and vegetation distribution evaluation. An internship certificate is linked in the Certifications section of his portfolio."
+    },
+    {
+      "id": "project-uav-overview",
+      "title": "UAV Charging Scheduler (WSN)",
+      "category": "project",
+      "url": "https://github.com/uav-charging-wsn/uav-charging",
+      "tags": ["uav", "drone", "wsn", "wireless sensor network", "charging", "scheduler", "simpy", "python", "calamity", "optimization", "group project"],
+      "text": "[Project: UAV Charging Scheduler for Calamity-Sensing Wireless Sensor Networks | Group Project, November 2026] Developed an adaptive UAV charging scheduler using regret-based candidate selection and network-wide graceful degradation to keep calamity-monitoring sensors alive and sensing. Built a non-disruptive multi-UAV scheduling framework with dynamic route planning, sensor prioritization, and energy-aware charging policies in Python (package uavcharge). Note: it is a software simulation model, so distance-based wireless-power assumptions are not hardware measurements."
+    },
+    {
+      "id": "project-uav-results",
+      "title": "UAV Charging Scheduler — Results & Stack",
+      "category": "project",
+      "url": "https://github.com/uav-charging-wsn/uav-charging",
+      "tags": ["uav", "simulation", "results", "1200 sensors", "12.78%", "9.61%", "numpy", "pandas", "scipy", "matplotlib", "pyyaml", "gymnasium"],
+      "text": "[Project: UAV Charging Scheduler — Evaluation & Tech Stack] Designed reproducible simulations involving 1,200 sensors, 6 UAVs, and 3 charging bases across 10 random seeds (held-out seeds 0–9 in the 492-run protocol). Achieved a 12.78% reduction in sensor deaths and a 9.61% reduction in total dead time compared with the baseline scheduler, with zero execution violations. Tech stack: Python 3.11, SimPy, NumPy, Pandas, SciPy, Matplotlib, PyYAML, Gymnasium. Repo: https://github.com/uav-charging-wsn/uav-charging."
+    },
+    {
+      "id": "project-alu",
+      "title": "2-bit ALU Design & Synthesis",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/2-bit-ALU",
+      "tags": ["alu", "verilog", "vlsi", "yosys", "rtl", "gds", "synthesis", "icarus", "gtkwave", "klayout", "openroad", "magic", "cla", "rca"],
+      "text": "[Project: 2-bit ALU Design & Synthesis | Individual Project, April 2026] Designed a combinational 2-bit ALU in Verilog HDL supporting addition, subtraction, AND, OR, XOR, multiplication, and division. Implemented opcode-based control logic with division-by-zero error handling, valid signal generation, and division remainder output. Compared Ripple Carry Adder (RCA) and Carry Lookahead Adder (CLA) architectures (note in repo README: alu_cla.v reconstructs the report's CLA interface because the original CLA RTL text was missing from the extracted report, and was verified in simulation against report values like 3+3=6 and 3x3=9). Verified with Verilog testbenches in Icarus Verilog and GTKWave; performed RTL-to-gate-level synthesis with Yosys; inspected layout with KLayout, OpenROAD, and Magic VLSI. Repo: https://github.com/krvinit-07/2-bit-ALU."
+    },
+    {
+      "id": "project-sign-language",
+      "title": "Sign Language to Text Converter",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/Sign-Language-Gesture-to-Text",
+      "tags": ["sign language", "isl", "opencv", "mediapipe", "computer vision", "python", "gesture", "hand landmarks", "real-time", "cpu"],
+      "text": "[Project: Real-Time Sign Language to Text Converter | Individual Project, March 2026] Built a real-time Indian Sign Language (ISL) to text system using Python, OpenCV, and Google MediaPipe. Detects 21 hand landmarks per frame and uses coordinate geometry plus 5-bit finger encoding (Thumb via x-axis tip vs IP; other fingers via y-axis tip vs PIP) mapped via O(1) dictionary lookup to recognize 26 ISL alphabets and navigation gestures (Space, Del, Clear, Hello) with a 1.5-second hold timer. Completely training-free — no GPU, ML model training, or internet required — sustaining 25–30 FPS on standard CPU hardware. Repo: https://github.com/krvinit-07/Sign-Language-Gesture-to-Text."
+    },
+    {
+      "id": "project-floor-tile",
+      "title": "Smart Energy-Harvesting Floor Tile",
+      "category": "project",
+      "url": "https://portfolio-ho3l.vercel.app/#projects",
+      "tags": ["esp32", "piezoelectric", "energy harvesting", "tp4056", "ina219", "iot", "hardware", "li-ion", "floor tile", "embedded"],
+      "text": "[Project: Smart Energy-Harvesting Floor Tile System | Group Project, October 2025] Built a smart floor tile hardware prototype using piezoelectric sensors and an ESP32 microcontroller to harvest and store kinetic energy from footsteps for IoT monitoring. Integrated a TP4056 charging circuit, Li-ion battery, and INA219 power sensor to manage and measure harvested energy. Added wireless data transmission and Python-based machine learning to classify footstep patterns and monitor energy generation in real time."
+    },
+    {
+      "id": "project-redconnect",
+      "title": "RedConnect Blood Management App",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/Red_Connect",
+      "tags": ["redconnect", "blood", "flutter", "nodejs", "rest api", "sqlite", "gps", "mobile app"],
+      "text": "[Project: RedConnect — Blood Management App | Individual Project] Built a cross-platform blood management application connecting donors, hospitals, and blood banks using Flutter, Node.js, RESTful APIs, SQLite, and JSON. Features include GPS-based blood bank search, emergency request processing, automated donor alerts, blood inventory management, donor matching, and delivery monitoring. Public repo: https://github.com/krvinit-07/Red_Connect."
+    },
+    {
+      "id": "project-ultrasound-overview",
+      "title": "UltrasoundAI — Clinical Imaging Studio",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/UltrasoundAI",
+      "tags": ["ultrasoundai", "pytorch", "medical imaging", "dicom", "pydicom", "grad-cam", "faster r-cnn", "cnn", "resnet18", "mobilenet", "breastmnist", "healthcare"],
+      "text": "[Project: UltrasoundAI — Clinical Ultrasound Classification, Localization & DICOM Studio | Public GitHub Repo] End-to-end PyTorch medical imaging system for point-of-care ultrasound workflows. Features DICOM preprocessing (pydicom ingestion, RescaleSlope/RescaleIntercept, MONOCHROME1 inversion, percentile windowing for speckle normalization, mm pixel-spacing measurements, SHA-256 patient anonymization), Faster R-CNN anatomical localization (fasterrcnn_mobilenet_v3_large_320_fpn with IoU & AP@0.5), Grad-CAM visual explainability heatmaps, 2x2 multi-panel printout auto-splitting, and an interactive FastAPI clinical web studio (/health, /api/benchmarks, /api/sample-predict, /api/predict). Repo: https://github.com/krvinit-07/UltrasoundAI."
+    },
+    {
+      "id": "project-ultrasound-benchmarks",
+      "title": "UltrasoundAI — BreastMNIST Benchmarks",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/UltrasoundAI",
+      "tags": ["ultrasoundai", "benchmark", "roc-auc", "pr-auc", "sensitivity", "specificity", "resnet18", "mobilenet", "youden", "colab", "t4"],
+      "text": "[Project: UltrasoundAI — BreastMNIST GPU Benchmark Results (224x224, Colab T4 GPU, 15 epochs, Validation Youden Threshold)] ResNet-18 (pretrained): ROC-AUC 0.9288 (95% CI 0.8820–0.9686), PR-AUC 0.9722, Sensitivity 0.8772, Specificity 0.8095, threshold 0.6432. MobileNetV3-Small (pretrained): ROC-AUC 0.8561 (95% CI 0.7893–0.9077), PR-AUC 0.9450, Sensitivity 0.9123, Specificity 0.5000. Custom UltrasoundCNN (from scratch): ROC-AUC 0.7809 (95% CI 0.6985–0.8587), PR-AUC 0.8853, Sensitivity 0.7193, Specificity 0.7619. Subgroup analysis for ResNet-18: high_contrast ROC-AUC 0.9282 vs low_contrast ROC-AUC 0.9250."
+    },
+    {
+      "id": "project-jobmatch",
+      "title": "JobMatch — Resume Skill-Gap Matcher",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/JobMatch",
+      "tags": ["jobmatch", "nextjs", "typescript", "fastapi", "postgresql", "mongodb", "sqlite", "resume", "skill gap", "full-stack"],
+      "text": "[Project: JobMatch — Job Application Tracker & Resume Skill-Gap Matcher | Public GitHub Repo] Full-stack platform built with Next.js + TypeScript, FastAPI, PostgreSQL (psycopg + SQLite local fallback), and optional MongoDB (pymongo) for archiving raw job posting documents. Supports PDF/TXT/MD resume uploads (pypdf) with automatic technical skill extraction, asynchronous FastAPI BackgroundTasks for computing match percentages and missing skill tags, and funnel analytics across saved, applied, interview, offer, and rejected stages plus Top Missing Skills. JWT authenticated. Repo: https://github.com/krvinit-07/JobMatch."
+    },
+    {
+      "id": "project-prepflow",
+      "title": "PrepFlow — Spaced Repetition Platform",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/PrepFlow",
+      "tags": ["prepflow", "sm-2", "spaced repetition", "flashcards", "interview prep", "nextjs", "flutter", "fastapi", "postgresql", "full-stack"],
+      "text": "[Project: PrepFlow — Spaced-Repetition & Technical Interview Prep Platform | Public GitHub Repo] Unified web and mobile study platform built with Next.js 15 + React 19 + TypeScript, Flutter (Material 3), and FastAPI + SQLAlchemy 2.0 + PostgreSQL (with SQLite local fallback). Implements the SM-2 spaced repetition engine (sm2_service.py) updating repetitions, interval days, easiness factor, and next review timestamp after quality grades 0–5, plus streak, due queue, total cards, and accuracy analytics with JWT auth and pytest tests. Repo: https://github.com/krvinit-07/PrepFlow."
+    },
+    {
+      "id": "project-splitsync",
+      "title": "SplitSync — Expense Splitting Platform",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/SplitSync",
+      "tags": ["splitsync", "expense splitting", "min-cash-flow", "debt simplification", "offline sync", "nextjs", "flutter", "fastapi", "postgresql", "csv"],
+      "text": "[Project: SplitSync — Offline-Ready Group Expense Splitting & Debt Simplification | Public GitHub Repo] Built for Web (Next.js 15 + React 19 + TypeScript) and Mobile (Flutter Material 3) backed by FastAPI + SQLAlchemy 2.0 + PostgreSQL (SQLite fallback). Key engineering features: greedy two-heap min-cash-flow algorithm reducing group debt graphs to at most N-1 transfers, exact integer-cent/paise arithmetic for equal/exact/percentage splits with deterministic remainder distribution, offline batch expense sync (/sync) with optimistic versioned PATCH edits, JWT auth, category breakdowns, and CSV ledger export. Repo: https://github.com/krvinit-07/SplitSync."
+    },
+    {
+      "id": "project-queuepulse",
+      "title": "QueuePulse — Live Queue Management",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/QueuePulse",
+      "tags": ["queuepulse", "queue", "appointment", "websockets", "rbac", "concurrency", "nextjs", "flutter", "fastapi", "postgresql", "real-time"],
+      "text": "[Project: QueuePulse — Live Appointment & Queue Management Platform | Public GitHub Repo] Full-stack platform with Next.js 15 + TypeScript staff/admin & visitor dashboard, Flutter (Material 3) mobile visitor app, and FastAPI + SQLAlchemy 2.0 + PostgreSQL backend (SQLite fallback). Engineering highlights: atomic slot reservation and sequential token issuance to prevent double-booking/concurrency races, real-time queue broadcasts over WebSockets (WS /ws/centers/{center_id}), and JWT Role-Based Access Control (RBAC) for user, staff, and admin roles, with 6/6 pytest integration tests passing. Repo: https://github.com/krvinit-07/QueuePulse."
+    },
+    {
+      "id": "skills-all",
+      "title": "Technical Skills & Tools",
+      "category": "skills",
+      "url": "https://portfolio-ho3l.vercel.app/#skills",
+      "tags": ["skills", "languages", "verilog", "vhdl", "python", "c++", "matlab", "flutter", "nodejs", "eda", "tools", "ai", "git"],
+      "text": "[Skills: Vinit Kumar] Languages: C/C++, Python, MATLAB, HTML, CSS (plus TypeScript/JavaScript and Dart in recent full-stack/mobile GitHub repos). Hardware Description: Verilog, VHDL. Libraries & Frameworks: NumPy, Pandas, SciPy, Matplotlib, SimPy, PyYAML, Gymnasium, OpenCV, MediaPipe, Flutter, Node.js (plus PyTorch, FastAPI, Next.js, React, SQLAlchemy in recent GitHub projects). Electronics & EDA Tools: Multisim, LTSpice, Arduino IDE, ESP32, QGIS, Google Earth Engine, HFSS, CST, Icarus Verilog, GTKWave, Yosys, KLayout, OpenROAD, Magic VLSI. Backend & Data: SQLite, PostgreSQL, REST APIs, Git/GitHub. AI Tools: Agentic AI, LLMs, GitHub Copilot, Claude Code, OpenAI Codex, Gemini."
+    },
+    {
+      "id": "portfolio-chatbot-rag",
+      "title": "How This Chatbot Works (RAG)",
+      "category": "meta",
+      "url": "https://github.com/krvinit-07/Portfolio",
+      "tags": ["chatbot", "rag", "how it works", "security", "embeddings", "cosine similarity", "bm25", "gemini", "vercel", "hybrid search"],
+      "text": "[Meta: Portfolio RAG Chatbot] This chatbot uses Hybrid Retrieval Augmented Generation (RAG) running behind a secure Vercel serverless function (/api/chat) with zero runtime npm dependencies. It combines BM25-style keyword matching (great for exact terms like ESP32, Yosys, ResNet-18, SM-2) with cosine similarity over normalized gemini-embedding-001 vectors (768 dims) using Reciprocal Rank Fusion (RRF), gracefully falling back to BM25 if embeddings are unavailable. Security measures: API key kept strictly server-side in environment variables (sent via x-goog-api-key header, never in URL or frontend JS), strict CORS origin allowlist, per-IP rate limiting, input length/type validation, prompt-injection delimiters, output secret scrubbing, and XSS-safe DOM rendering (no innerHTML)."
+    }
+  ]
+}

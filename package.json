@@ -1,0 +1,15 @@
+{
+  "name": "vinit-portfolio-rag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vinit Kumar portfolio website with a secure hybrid-RAG chatbot (zero runtime dependencies).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:embeddings": "node scripts/build-embeddings.mjs",
+    "test": "node --test tests/rag.test.mjs",
+    "eval": "node scripts/eval-rag.mjs"
+  }
+}
