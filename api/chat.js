@@ -8,6 +8,8 @@ import {
   buildAllowedUrlSet,
   buildBm25Index,
   buildGeminiRequest,
+  cleanTruncatedOutput,
+  detectHistoryInjection,
   detectPromptInjection,
   extractSources,
   normalizeVector,
@@ -19,7 +21,7 @@ import {
 
 // ---------- configuration ----------
 const MAX_BODY_BYTES = 16 * 1024;
-const UPSTREAM_TIMEOUT_MS = 15_000;
+const UPSTREAM_TIMEOUT_MS = 10_000;
 const RATE_WINDOW_SHORT_MS = 60 * 1000;
 const RATE_LIMIT_SHORT = 10;
 const RATE_WINDOW_LONG_MS = 60 * 60 * 1000;
@@ -49,14 +51,18 @@ function isOriginAllowed(origin, req) {
   if (!origin) return true;
   if (getAllowedOrigins().has(origin)) return true;
 
-  // Allow exact same-origin requests on any domain assigned to this Vercel deployment.
-  const host = String(req?.headers?.host || "").toLowerCase();
-  if (host && (origin.toLowerCase() === `https://${host}` || origin.toLowerCase() === `http://${host}`)) {
-    return true;
-  }
-
   const isProd =
     process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
+
+  // Allow exact same-origin requests on any domain assigned to this Vercel deployment.
+  // Restrict to https:// in production.
+  const host = String(req?.headers?.host || "").toLowerCase();
+  if (host) {
+    const originLower = origin.toLowerCase();
+    if (originLower === `https://${host}`) return true;
+    if (!isProd && originLower === `http://${host}`) return true;
+  }
+
   if (!isProd) {
     return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   }
@@ -113,10 +119,12 @@ function getHashedClientKey(req) {
     ? String(candidate[0])
     : String(candidate).split(",")[0].trim();
 
-  // Use the Redis token as a consistent cross-instance HMAC secret when Upstash is enabled
-  // so the same IP maps to the same rate-limit key across serverless containers.
+  // Derive a domain-separated HMAC subkey from the Redis token when Upstash is enabled
+  // so the raw credential isn't reused across purposes, while staying consistent across containers.
   const redisCfg = getRedisConfig();
-  const salt = redisCfg ? redisCfg.token : IP_HASH_SALT;
+  const salt = redisCfg
+    ? crypto.createHmac("sha256", redisCfg.token).update("portfolio-rag-ip-hash-v1").digest()
+    : IP_HASH_SALT;
   return crypto.createHmac("sha256", salt).update(rawIp).digest("hex").slice(0, 24);
 }
 
@@ -325,7 +333,10 @@ async function callGeminiOnce(payload, apiKey, model, allowedUrls) {
       .trim();
 
     if (!rawAnswer) throw new Error("EMPTY_RESPONSE");
-    return sanitizeOutputLinks(scrubSecrets(rawAnswer), allowedUrls);
+    const safeAnswer = sanitizeOutputLinks(scrubSecrets(rawAnswer), allowedUrls);
+    return candidate?.finishReason === "MAX_TOKENS"
+      ? cleanTruncatedOutput(safeAnswer)
+      : safeAnswer;
   } finally {
     clearTimeout(timer);
   }
@@ -419,8 +430,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: validated.error });
   }
 
-  // Block obvious prompt-injection / secret-extraction attempts without calling the LLM.
-  if (detectPromptInjection(validated.message)) {
+  // Block obvious prompt-injection / secret-extraction attempts (in message or client history) without calling the LLM.
+  if (detectPromptInjection(validated.message) || detectHistoryInjection(validated.history)) {
     return res.status(200).json({
       answer: INJECTION_REFUSAL_MESSAGE,
       sources: [],

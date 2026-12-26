@@ -88,9 +88,9 @@
     }
   }
 
-  // Safely render inline **bold**, `code`, and [label](url) without innerHTML.
+  // Safely render inline **bold**, *italic*, `code`, and [label](url) without innerHTML.
   function appendInlineNodes(parent, text) {
-    const pattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
+    const pattern = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*(?!\s)(?:[^*\s]|[^*]*[^\s*])\*|`[^`]+`)/g;
     let lastIndex = 0;
     let match;
     while ((match = pattern.exec(text)) !== null) {
@@ -102,6 +102,10 @@
         const strong = document.createElement('strong');
         strong.textContent = token.slice(2, -2);
         parent.appendChild(strong);
+      } else if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
+        const em = document.createElement('em');
+        em.textContent = token.slice(1, -1);
+        parent.appendChild(em);
       } else if (token.startsWith('`') && token.endsWith('`')) {
         const code = document.createElement('code');
         code.textContent = token.slice(1, -1);
@@ -253,7 +257,7 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 23000);
 
     try {
       const res = await fetch(CHAT_API_URL, {

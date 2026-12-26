@@ -10,6 +10,7 @@
  * Security: API key is read from environment only and sent in x-goog-api-key header.
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -67,10 +68,12 @@ async function embedChunk(text) {
 }
 
 const vectors = {};
+const contentHashes = {};
 for (let i = 0; i < chunks.length; i++) {
   const c = chunks[i];
   const combined = `${c.title}\n${Array.isArray(c.tags) ? c.tags.join(", ") : ""}\n${c.text}`;
   vectors[c.id] = await embedChunk(combined);
+  contentHashes[c.id] = crypto.createHash("sha256").update(combined).digest("hex").slice(0, 16);
   console.log(`[${i + 1}/${chunks.length}] Embedded: ${c.id}`);
 }
 
@@ -79,6 +82,7 @@ const output = {
   embeddingDim: dims,
   generatedAt: new Date().toISOString(),
   chunkCount: chunks.length,
+  contentHashes,
   vectors
 };
 
