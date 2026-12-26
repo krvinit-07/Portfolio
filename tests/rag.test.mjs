@@ -221,10 +221,12 @@ test("extractSources and sanitizeOutputLinks block javascript: and unverified ph
   assert.equal(sources[0].title, "Good");
 
   const cleaned = sanitizeOutputLinks(
-    "Repo: [UltrasoundAI](https://github.com/krvinit-07/UltrasoundAI), fake [Click](https://evil.example/phish), bare https://evil.example/x, and javascript:alert(1)",
+    "Repo: [UltrasoundAI](https://github.com/krvinit-07/UltrasoundAI), self-link [https://github.com/krvinit-07/UltrasoundAI](https://github.com/krvinit-07/UltrasoundAI), fake [Click](https://evil.example/phish), bare https://evil.example/x, and javascript:alert(1)",
     allowedUrls
   );
-  assert.ok(cleaned.includes("https://github.com/krvinit-07/UltrasoundAI"));
+  assert.ok(cleaned.includes("[UltrasoundAI](https://github.com/krvinit-07/UltrasoundAI)"));
+  assert.ok(cleaned.includes("[https://github.com/krvinit-07/UltrasoundAI](https://github.com/krvinit-07/UltrasoundAI)"));
+  assert.ok(!cleaned.includes("[[link removed]"));
   assert.ok(!cleaned.includes("evil.example"));
   assert.ok(!cleaned.includes("javascript:"));
 });
