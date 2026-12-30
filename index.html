@@ -372,12 +372,11 @@
   /* ---------- certifications ---------- */
   .cert{
     display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:20px;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
     border-bottom:1px solid var(--border-soft);
     padding:16px 0;
-    flex-wrap:wrap;
   }
   .cert:first-child{padding-top:0;}
   .cert .cert-name{font-size:1rem;}
