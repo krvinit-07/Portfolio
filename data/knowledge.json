@@ -27,6 +27,22 @@
       "text": "[Experience: Remote Sensing & GIS Project Intern — India Space Academy (January–February 2026)] Engineered an AI-driven vegetation health and density mapping solution using NDVI analysis on high-resolution Sentinel-2 satellite imagery for vegetation assessment in the Shimla region. Applied Random Forest classification in Google Earth Engine and QGIS to classify vegetation vs. non-vegetation areas. Conducted satellite imagery preprocessing, produced NDVI layers, and performed spatial analyses to support environmental monitoring and vegetation distribution evaluation. An internship certificate is linked in the Certifications section of his portfolio."
     },
     {
+      "id": "experience-developers-arena",
+      "title": "The Developers Arena Python Internship",
+      "category": "experience",
+      "url": "https://drive.google.com/file/d/1KpXq0ejUQHjXQY6qLRInmHSZmSQuN_Jf/view?usp=drive_link",
+      "tags": ["experience", "internship", "python", "the developers arena", "developers arena", "remote", "self-paced", "certificate"],
+      "text": "[Experience: Python Developer Intern — The Developers Arena (Remote, December 2025 – January 2026)] Completed a 1-month remote Python Developer Internship (self-paced program) focused on hands-on Python development and real-world project implementation. Delivered weekly task submissions evaluated on code quality, documentation, best practices adherence, and timely execution, and iterated on implementations through structured curriculum deadlines and a task review and feedback cycle. Certificate: https://drive.google.com/file/d/1KpXq0ejUQHjXQY6qLRInmHSZmSQuN_Jf/view?usp=drive_link."
+    },
+    {
+      "id": "certifications-all",
+      "title": "Certifications & Workshops",
+      "category": "certifications",
+      "url": "https://kr-vinit.vercel.app/#certifications",
+      "tags": ["certificates", "certifications", "workshops", "pmrf", "antenna", "matlab", "isss", "chipxpert", "vlsi", "rtl", "gds", "bvicam", "ieee", "cloud computing", "india space academy", "the developers arena"],
+      "text": "[Certifications & Workshops: Vinit Kumar] 1) PMRF Course on Antenna Design and Simulation with MATLAB — Institute of Smart Structures and Systems (ISSS), 12 Lecture Hours, 06 March 2026 (ID: PMRF-ISSS005/IV/2026): https://drive.google.com/file/d/1Uw0kvA4SH0osdWWX4o4ktfsiegapHJYj/view?usp=drive_link. 2) Remote Sensing & GIS Internship Certificate — India Space Academy (January–February 2026, Cert No: ISA/WT/2026/1011535): https://drive.google.com/drive/folders/13gY3TLlvffYiSzYDTn7PhtQKZD1f7qjG?usp=sharing. 3) Python Developer Internship Certificate — The Developers Arena (December 2025 – January 2026): https://drive.google.com/file/d/1KpXq0ejUQHjXQY6qLRInmHSZmSQuN_Jf/view?usp=drive_link. 4) Two-Day Workshop on VLSI Design Flow from RTL to GDS with Industry Tools — ChipXpert Technologies, 01–02 November 2025 (ID: VLSINOV0982): https://drive.google.com/file/d/15jprzhmyVIgoJRnCYv4STFEuwBUpQdDe/view?usp=drive_link. 5) Cloud Computing – Technical and Business Perspectives — BVICAM, New Delhi (IEEE Delhi Section & IIPC, AICTE), 01 November 2025 (Ref: BV/ICAM/ND/2025-2026/1333 (66)): https://drive.google.com/file/d/1TbHso6BxEpTHP4ouLRc228unSmNZC20n/view?usp=drive_link."
+    },
+    {
       "id": "project-uav-overview",
       "title": "UAV Charging Scheduler (WSN)",
       "category": "project",
@@ -73,6 +89,22 @@
       "url": "https://github.com/krvinit-07/Red_Connect",
       "tags": ["redconnect", "blood", "flutter", "nodejs", "rest api", "sqlite", "gps", "mobile app"],
       "text": "[Project: RedConnect — Blood Management App | Individual Project] Built a cross-platform blood management application connecting donors, hospitals, and blood banks using Flutter, Node.js, RESTful APIs, SQLite, and JSON. Features include GPS-based blood bank search, emergency request processing, automated donor alerts, blood inventory management, donor matching, and delivery monitoring. Public repo: https://github.com/krvinit-07/Red_Connect."
+    },
+    {
+      "id": "project-fraud-detection",
+      "title": "Multi-Agent Fraud Detection System",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/fraud-detection",
+      "tags": ["fraud detection", "multi-agent", "lightgbm", "fastapi", "postgresql", "docker compose", "sqlite", "psycopg_pool", "soc dashboard", "audit log", "sparkov", "ieee-cis", "latency", "p99"],
+      "text": "[Project: Multi-Agent Fraud Detection System | Individual Project, December 2026] Real-time hybrid fraud scoring pipeline (4 parallel specialist checks: velocity, location, amount, device; LightGBM + policy guardrails; no LLM in the payment path) with read-only post-decision investigation agents (VERIFY/BLOCK only), human review queue, immutable decision audit log, feedback label CSV export, and live SOC dashboard. Verified offline-vs-live feature parity across SQLite and PostgreSQL 16 (2,617 rows x 40 core features; 55/55 pytest passing, 0 skipped). Caveat: Kaggle Sparkov is simulated data with no device telemetry — on Sparkov fraudTest.csv (555,719 rows, seen during development), flagged 84.4% of fraud and 0.19% of honest payments, with 94.4% BLOCK precision (just short of 95% target; PR-AUC 0.8916, ROC-AUC 0.9979). Added psycopg_pool connection pooling, cutting PostgreSQL 16 POST /score p99 latency from 426 ms to 166 ms (4 concurrent) and 257 ms to 71 ms (1 concurrent) — under the 200 ms budget in local testing. Tech stack: Python, LightGBM, FastAPI, PostgreSQL 16, Docker Compose, SQLite, pytest. Repo: https://github.com/krvinit-07/fraud-detection."
+    },
+    {
+      "id": "project-resume-jd-api",
+      "title": "Resume & JD Analyzer with Adaptive Interview Engine",
+      "category": "project",
+      "url": "https://github.com/krvinit-07/resume-jd-api",
+      "tags": ["resume analyzer", "jd analyzer", "job description", "interview engine", "adaptive interview", "mock interview", "fastapi", "sqlite", "web speech api", "voice ui", "stt", "tts", "barge-in", "gemini", "openai"],
+      "text": "[Project: Resume & JD Analyzer with Adaptive Interview Engine | Individual Project, December 2026] FastAPI service accepting PDF/DOCX resumes and job descriptions to return strictly grounded JSON: structured extraction, exact/alias/partial skill matches, severity-ranked gaps, risky claim flags, match score breakdown, and an interview question bank with verbatim grounding quotes and 0 uncovered projects/JD skills. Runs 100% offline in deterministic mode with optional Gemini/OpenAI-compatible LLM refinement (use_llm=true). Includes a stateful adaptive interview engine persisted in SQLite (hr, technical, project_deep_dive modes; follow_up, harder, easier, repeat_weak_topic actions), 1-5 rubric scoring across accuracy, depth, clarity, and relevance, locked post-interview debriefs (HTTP 409 while in_progress), and a browser voice UI using Web Speech API (STT/TTS), Web Audio RMS dual-layer barge-in, adjustable thinking-pause guard, and typing backup. Repo: https://github.com/krvinit-07/resume-jd-api."
     },
     {
       "id": "project-ultrasound-overview",
@@ -128,7 +160,7 @@
       "category": "skills",
       "url": "https://kr-vinit.vercel.app/#skills",
       "tags": ["skills", "languages", "verilog", "vhdl", "python", "c++", "typescript", "dart", "sql", "pytorch", "fastapi", "nextjs", "flutter", "rag", "bm25", "eda", "tools", "ai", "vercel", "git"],
-      "text": "[Skills: Vinit Kumar] Languages: C/C++, Python, TypeScript, JavaScript, Dart, SQL, MATLAB, HTML, CSS. Hardware Description: Verilog, VHDL. AI, Vision & Simulation: PyTorch, Faster R-CNN, Grad-CAM, OpenCV, MediaPipe, pydicom, pypdf, NumPy, Pandas, SciPy, Matplotlib, SimPy, PyYAML, Gymnasium, RAG (Hybrid Search), Embeddings, BM25, Agentic AI, LLMs. Full-Stack, Data & Cloud: Next.js, React, Flutter, FastAPI, Node.js, SQLAlchemy, REST APIs, WebSockets, PostgreSQL, MongoDB, SQLite, Upstash Redis, JWT, RBAC, CSP & CORS, Vercel, pytest. EDA, Embedded & Tools: Multisim, LTSpice, Arduino IDE, ESP32, QGIS, Google Earth Engine, HFSS, CST, Icarus Verilog, GTKWave, Yosys, KLayout, OpenROAD, Magic VLSI, Jupyter, Git/GitHub, GitHub Copilot, Claude Code, OpenAI Codex, Gemini."
+      "text": "[Skills: Vinit Kumar] Languages: C/C++, Python, TypeScript, JavaScript, Dart, SQL, MATLAB, HTML, CSS. Hardware Description: Verilog, VHDL. AI, Vision & Simulation: PyTorch, LightGBM, Faster R-CNN, Grad-CAM, OpenCV, MediaPipe, pydicom, pypdf, NumPy, Pandas, SciPy, Matplotlib, SimPy, PyYAML, Gymnasium, RAG (Hybrid Search), Embeddings, BM25, Agentic AI, LLMs. Full-Stack, Data & Cloud: Next.js, React, Flutter, FastAPI, Node.js, SQLAlchemy, REST APIs, WebSockets, Web Speech API, PostgreSQL, MongoDB, SQLite, Upstash Redis, Docker Compose, JWT, RBAC, CSP & CORS, Vercel, pytest. EDA, Embedded & Tools: Multisim, LTSpice, Arduino IDE, ESP32, QGIS, Google Earth Engine, HFSS, CST, Icarus Verilog, GTKWave, Yosys, KLayout, OpenROAD, Magic VLSI, Jupyter, Git/GitHub, GitHub Copilot, Claude Code, OpenAI Codex, Gemini."
     },
     {
       "id": "portfolio-chatbot-rag",

@@ -282,6 +282,9 @@
     border-left:2px solid var(--accent-soft);
     padding-left:24px;
   }
+  .exp-block + .exp-block{
+    margin-top:36px;
+  }
   .exp-block h3{font-size:1.15rem;}
   .exp-block .meta{
     color:var(--text-muted);
@@ -858,10 +861,57 @@
           <li>Conducted satellite imagery preprocessing, produced NDVI layers, and performed spatial analyses to support environmental monitoring and evaluate vegetation distribution.</li>
         </ul>
       </div>
+      <div class="exp-block">
+        <h3>Python Developer Intern</h3>
+        <div class="meta">The Developers Arena · Remote · December 2025 – January 2026</div>
+        <ul>
+          <li>Completed a 1-month remote Python Developer Internship (self-paced program) focused on hands-on Python development and real-world project implementation.</li>
+          <li>Delivered weekly task submissions evaluated on code quality, documentation, best practices adherence, and timely execution.</li>
+          <li>Iterated on implementations through structured curriculum deadlines and a task review and feedback cycle.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="projects">
       <span class="section-label">Projects</span>
+      <div class="project">
+        <div class="project-head">
+          <h3>Multi-Agent Fraud Detection System</h3>
+          <span class="meta">Individual project, December 2026</span>
+        </div>
+        <ul>
+          <li>Built a real-time hybrid fraud scoring pipeline (4 parallel specialist checks, LightGBM, policy guardrails) with read-only post-decision investigation agents, human review queue, immutable audit log, and live SOC dashboard.</li>
+          <li>Verified offline-vs-live feature parity across SQLite and PostgreSQL 16 (2,617 rows &times; 40 features; 55/55 <code>pytest</code> passing). On simulated Sparkov test data (555,719 rows), flagged 84.4% of fraud and 0.19% of honest payments, with 94.4% <code>BLOCK</code> precision (just short of 95% target; PR-AUC 0.8916).</li>
+          <li>Added <code>psycopg_pool</code> connection pooling, cutting PostgreSQL 16 <code>POST /score</code> p99 latency from 426 ms to 166 ms (4 concurrent) and 257 ms to 71 ms (1 concurrent) — under the 200 ms budget in local testing.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python</span><span class="chip">LightGBM</span><span class="chip">FastAPI</span>
+          <span class="chip">PostgreSQL 16</span><span class="chip">Docker Compose</span><span class="chip">SQLite</span><span class="chip">pytest</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/krvinit-07/fraud-detection" target="_blank" rel="noopener noreferrer">View repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>Resume &amp; JD Analyzer with Adaptive Interview Engine</h3>
+          <span class="meta">Individual project, December 2026</span>
+        </div>
+        <ul>
+          <li>Built a FastAPI REST service parsing PDF/DOCX resumes and job descriptions into strictly grounded JSON — exact/alias/partial skill matches, severity-ranked gaps, risky claim flags, and verbatim evidence quotes — running 100% offline by default.</li>
+          <li>Engineered a stateful adaptive interview engine persisting turn/topic state in SQLite (<code>follow_up</code>, <code>harder</code>, <code>easier</code>, <code>repeat_weak_topic</code>), scoring answers 1–5 across accuracy, depth, clarity, and relevance with locked post-interview debriefs (HTTP 409 while in progress).</li>
+          <li>Added optional Gemini / OpenAI-compatible LLM wording refinement and a browser voice UI using Web Speech API (STT/TTS), dual-layer barge-in, thinking-pause guard, and live typing backup.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLite</span>
+          <span class="chip">Gemini / OpenAI API</span><span class="chip">Web Speech API</span><span class="chip">pytest</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/krvinit-07/resume-jd-api" target="_blank" rel="noopener noreferrer">View repository</a>
+        </div>
+      </div>
+
       <div class="project">
         <div class="project-head">
           <h3>UltrasoundAI — Clinical Ultrasound Classification, Localization &amp; DICOM Studio</h3>
@@ -1074,7 +1124,7 @@
         <div class="skill-group">
           <h3>AI, Vision &amp; Simulation</h3>
           <div class="chips">
-            <span class="chip">PyTorch</span><span class="chip">Faster R-CNN</span><span class="chip">Grad-CAM</span>
+            <span class="chip">PyTorch</span><span class="chip">LightGBM</span><span class="chip">Faster R-CNN</span><span class="chip">Grad-CAM</span>
             <span class="chip">OpenCV</span><span class="chip">MediaPipe</span><span class="chip">pydicom</span>
             <span class="chip">pypdf</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
             <span class="chip">SciPy</span><span class="chip">Matplotlib</span><span class="chip">SimPy</span>
@@ -1091,6 +1141,7 @@
             <span class="chip">REST APIs</span><span class="chip">WebSockets</span><span class="chip">PostgreSQL</span>
             <span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">Upstash Redis</span>
             <span class="chip">JWT</span><span class="chip">RBAC</span><span class="chip">CSP &amp; CORS</span>
+            <span class="chip">Docker Compose</span><span class="chip">Web Speech API</span>
             <span class="chip">Vercel</span><span class="chip">pytest</span>
           </div>
         </div>
@@ -1112,8 +1163,24 @@
     <section id="certifications">
       <span class="section-label">Certifications</span>
       <div class="cert">
+        <span class="cert-name"><a href="https://drive.google.com/file/d/1Uw0kvA4SH0osdWWX4o4ktfsiegapHJYj/view?usp=drive_link" target="_blank" rel="noopener noreferrer">PMRF Course: Antenna Design and Simulation with MATLAB — Institute of Smart Structures and Systems (12 Lecture Hours)</a></span>
+        <span class="cert-date mono">Mar 2026</span>
+      </div>
+      <div class="cert">
         <span class="cert-name"><a href='https://drive.google.com/drive/folders/13gY3TLlvffYiSzYDTn7PhtQKZD1f7qjG?usp=sharing'>Remote Sensing &amp; GIS Internship Certificate — India Space Academy </a ></span>
         <span class="cert-date mono">Jan – Feb 2026</span>
+      </div>
+      <div class="cert">
+        <span class="cert-name"><a href="https://drive.google.com/file/d/1KpXq0ejUQHjXQY6qLRInmHSZmSQuN_Jf/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Python Developer Internship Certificate — The Developers Arena</a></span>
+        <span class="cert-date mono">Dec 2025 – Jan 2026</span>
+      </div>
+      <div class="cert">
+        <span class="cert-name"><a href="https://drive.google.com/file/d/15jprzhmyVIgoJRnCYv4STFEuwBUpQdDe/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Two-Day Workshop: VLSI Design Flow from RTL to GDS with Industry Tools — ChipXpert Technologies</a></span>
+        <span class="cert-date mono">Nov 2025</span>
+      </div>
+      <div class="cert">
+        <span class="cert-name"><a href="https://drive.google.com/file/d/1TbHso6BxEpTHP4ouLRc228unSmNZC20n/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Cloud Computing – Technical and Business Perspectives — BVICAM, New Delhi (IEEE Delhi Section &amp; IIPC, AICTE)</a></span>
+        <span class="cert-date mono">Nov 2025</span>
       </div>
       <!-- <p class="cert-note">Additional workshop and course certificates to be added.</p> -->
     </section>
